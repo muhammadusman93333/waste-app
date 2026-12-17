@@ -1997,39 +1997,6 @@
       renderBackupModal();
     }
 
-    async function getOrCreateWasteDriveFolder() {
-      if (!gAccessToken) return null;
-      try {
-        const q = encodeURIComponent("name='Waste App Backups' and mimeType='application/vnd.google-apps.folder' and trashed=false");
-        const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {
-          headers: { Authorization: `Bearer ${gAccessToken}` }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.files && data.files.length > 0) return data.files[0].id;
-        }
-        const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${gAccessToken}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            name: 'Waste App Backups',
-            mimeType: 'application/vnd.google-apps.folder',
-            appProperties: { app_id: 'waste_app' }
-          })
-        });
-        if (createRes.ok) {
-          const folder = await createRes.json();
-          return folder.id || null;
-        }
-      } catch (e) {
-        console.warn('Folder lookup/create failed, falling back to root:', e);
-      }
-      return null;
-    }
-
     async function listGoogleDriveBackups() {
       if (!gAccessToken) return [];
 
@@ -2084,14 +2051,12 @@
       if (btn) { btn.disabled = true; btn.innerText = 'Uploading to Google Drive...'; }
 
       try {
-        const folderId = await getOrCreateWasteDriveFolder();
         const metadata = {
           name: fileName,
           mimeType: 'application/json',
           appProperties: { app_id: 'waste_app' },
           description: `Khata Backup: ${state.suppliers.length} Suppliers, ${state.transactions.length} Transactions`
         };
-        if (folderId) metadata.parents = [folderId];
 
         const boundary = '-------314159265358979323846';
         const delimiter = "\r\n--" + boundary + "\r\n";
