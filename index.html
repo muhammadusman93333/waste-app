@@ -2083,8 +2083,11 @@
         if (res.ok) {
           showToast('✅ Backup saved to Google Drive successfully!');
           renderBackupModal();
+        } else if (res.status === 401) {
+          signOutGoogle();
+          alert('Google session expired. Please tap "Sign in with Google" to reconnect, then backup again.');
         } else {
-          const err = await res.json();
+          const err = await res.json().catch(() => ({}));
           alert('Upload failed: ' + (err.error?.message || 'Error uploading file'));
           if (btn) { btn.disabled = false; btn.innerText = '☁️ Backup Current Data to Google Drive'; }
         }
