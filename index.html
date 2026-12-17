@@ -1997,23 +1997,58 @@
       renderBackupModal();
     }
 
+    async function getOrCreateWasteDriveFolder() {
+      if (!gAccessToken) return null;
+      try {
+        const q = encodeURIComponent("name='Waste App Backups' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {
+          headers: { Authorization: `Bearer ${gAccessToken}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.files && data.files.length > 0) return data.files[0].id;
+        }
+        const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${gAccessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: 'Waste App Backups',
+            mimeType: 'application/vnd.google-apps.folder',
+            appProperties: { app_id: 'waste_app' }
+          })
+        });
+        if (createRes.ok) {
+          const folder = await createRes.json();
+          return folder.id || null;
+        }
+      } catch (e) {
+        console.warn('Folder lookup/create failed, falling back to root:', e);
+      }
+      return null;
+    }
+
     async function listGoogleDriveBackups() {
       if (!gAccessToken) return [];
 
       try {
         const q = encodeURIComponent("name contains 'waste_khata_backup' and trashed=false");
-        const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,size,createdTime,description)&orderBy=createdTime desc`, {
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,size,createdTime,description,appProperties)&orderBy=createdTime desc`, {
           headers: { Authorization: `Bearer ${gAccessToken}` }
         });
         if (res.ok) {
           const data = await res.json();
-          return (data.files || []).map(f => ({
-            id: f.id,
-            name: f.name,
-            size: f.size ? Math.round(Number(f.size) / 1024) + ' KB' : 'Standard',
-            createdTime: f.createdTime,
-            description: f.description || ''
-          }));
+          return (data.files || [])
+            .filter(f => f.appProperties?.app_id !== 'chicken_sales_app' && !(f.name || '').toLowerCase().includes('chicken'))
+            .map(f => ({
+              id: f.id,
+              name: f.name,
+              size: f.size ? Math.round(Number(f.size) / 1024) + ' KB' : 'Standard',
+              createdTime: f.createdTime,
+              description: f.description || ''
+            }));
         } else if (res.status === 401) {
           signOutGoogle();
         }
@@ -2030,6 +2065,7 @@
       }
 
       const backupObj = {
+        app_id: 'waste_app',
         app: "Waste Management & Khata",
         version: 3,
         createdAt: new Date().toISOString(),
@@ -2048,11 +2084,14 @@
       if (btn) { btn.disabled = true; btn.innerText = 'Uploading to Google Drive...'; }
 
       try {
+        const folderId = await getOrCreateWasteDriveFolder();
         const metadata = {
           name: fileName,
           mimeType: 'application/json',
+          appProperties: { app_id: 'waste_app' },
           description: `Khata Backup: ${state.suppliers.length} Suppliers, ${state.transactions.length} Transactions`
         };
+        if (folderId) metadata.parents = [folderId];
 
         const boundary = '-------314159265358979323846';
         const delimiter = "\r\n--" + boundary + "\r\n";
@@ -2105,6 +2144,9 @@
         if (!res.ok) throw new Error('Failed to download backup file');
         const backupObj = await res.json();
 
+        if (backupObj.app_id === 'chicken_sales_app' || (backupObj.app || '').toLowerCase().includes('chicken') || Array.isArray(backupObj.customers)) {
+          throw new Error('This backup belongs to Chicken Sales App, not Waste App!');
+        }
         if (!Array.isArray(backupObj.suppliers) || !Array.isArray(backupObj.transactions)) {
           throw new Error('Invalid backup file format');
         }
@@ -2148,6 +2190,7 @@
 
     function exportLocalBackupJSON() {
       const backupObj = {
+        app_id: 'waste_app',
         app: "Waste Management & Khata",
         version: 3,
         createdAt: new Date().toISOString(),
@@ -2181,6 +2224,10 @@
       reader.onload = function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
+          if (parsed.app_id === 'chicken_sales_app' || (parsed.app || '').toLowerCase().includes('chicken') || Array.isArray(parsed.customers)) {
+            alert('This backup file belongs to Chicken Sales App, not Waste App!');
+            return;
+          }
           if (!Array.isArray(parsed.suppliers) || !Array.isArray(parsed.transactions)) {
             alert('Invalid backup file. Must contain suppliers and transactions arrays.');
             return;
