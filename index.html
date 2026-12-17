@@ -2034,7 +2034,7 @@
       if (!gAccessToken) return [];
 
       try {
-        const q = encodeURIComponent("name contains 'waste_khata_backup' and trashed=false");
+        const q = encodeURIComponent("(name contains 'waste_app_backup' or name contains 'waste_khata_backup') and trashed=false");
         const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,size,createdTime,description,appProperties)&orderBy=createdTime desc`, {
           headers: { Authorization: `Bearer ${gAccessToken}` }
         });
@@ -2077,7 +2077,7 @@
       const now = new Date();
       const dateStr = now.toISOString().slice(0, 10);
       const timeStr = String(now.getHours()).padStart(2, '0') + '-' + String(now.getMinutes()).padStart(2, '0');
-      const fileName = `waste_khata_backup_${dateStr}_${timeStr}.json`;
+      const fileName = `waste_app_backup_${dateStr}_${timeStr}.json`;
       const jsonContent = JSON.stringify(backupObj, null, 2);
 
       const btn = document.getElementById('btn-backup-now');
@@ -2198,7 +2198,7 @@
         transactions: state.transactions
       };
       const jsonStr = JSON.stringify(backupObj, null, 2);
-      const filename = `waste_khata_backup_${new Date().toISOString().slice(0,10)}.json`;
+      const filename = `waste_app_backup_${new Date().toISOString().slice(0,10)}.json`;
       const blob = new Blob([jsonStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

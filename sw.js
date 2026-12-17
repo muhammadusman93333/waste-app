@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waste-app-cache-v20';
+const CACHE_NAME = 'waste-app-cache-v21';
 // Dynamically resolve base scope path (e.g. '/waste/' or '/waste-app/')
 const SCOPE_PATH = new URL(self.registration.scope).pathname.replace(/\/?$/, '/');
 
