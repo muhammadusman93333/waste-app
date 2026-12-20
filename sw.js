@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waste-app-cache-v23';
+const CACHE_NAME = 'waste-app-cache-v24';
 // Dynamically resolve base scope path (e.g. '/waste/' or '/waste-app/')
 const SCOPE_PATH = new URL(self.registration.scope).pathname.replace(/\/?$/, '/');
 
@@ -8,6 +8,8 @@ const CORE_ASSETS = [
   SCOPE_PATH + '?installed=1',
   SCOPE_PATH + 'manifest.json',
   SCOPE_PATH + 'js/html2canvas.min.js',
+  SCOPE_PATH + 'js/jspdf.umd.min.js',
+  SCOPE_PATH + 'js/jspdf.plugin.autotable.min.js',
   SCOPE_PATH + 'icons/icon-192.png',
   SCOPE_PATH + 'icons/icon-512.png'
 ];
