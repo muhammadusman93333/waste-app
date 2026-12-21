@@ -826,7 +826,7 @@
     .spreadsheet-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11px;
+      font-size: 13.5px;
       white-space: nowrap;
     }
 
@@ -834,8 +834,9 @@
       background: #0F172A;
       color: #FFFFFF;
       font-weight: 700;
+      font-size: 13.5px;
       text-align: left;
-      padding: 10px 12px;
+      padding: 11px 12px;
       position: sticky;
       top: 0;
       z-index: 5;
@@ -868,9 +869,9 @@
       background: #0F172A;
       color: #FFFFFF;
       font-weight: 800;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-top: 2px solid #334155;
-      font-size: 11px;
+      font-size: 13.5px;
     }
 
     .spreadsheet-table tfoot td.num {
@@ -3232,14 +3233,15 @@
 
     function formatPaymentDetailHTML(item, options = {}) {
       const lines = getTransactionDetailLines(item);
+      const isLarge = !!options.large;
       return lines.map((l, idx) => {
         if (idx === 0) {
-          return `<div style="font-weight: 700; color: #0F172A; line-height: 1.35;">${escapeHTML(l.text)}</div>`;
+          return `<div style="font-size: ${isLarge ? '16px' : '13.5px'}; font-weight: ${isLarge ? '800' : '700'}; color: #0F172A; line-height: 1.35;">${escapeHTML(l.text)}</div>`;
         }
         if (l.isRemarks && options.emphasizeRemarks) {
-          return `<div style="font-size: 13px; font-weight: 700; color: #1E293B; margin-top: 3px; line-height: 1.35;"><span style="color: #475569; font-weight: 700;">${escapeHTML(l.label || '')}</span>${escapeHTML(l.text)}</div>`;
+          return `<div style="font-size: ${isLarge ? '15px' : '13px'}; font-weight: 700; color: #1E293B; margin-top: 3px; line-height: 1.35;"><span style="color: #475569; font-weight: 700;">${escapeHTML(l.label || '')}</span>${escapeHTML(l.text)}</div>`;
         }
-        return `<div style="font-size: 11px; color: #475569; margin-top: 2px; line-height: 1.3;"><span style="color: #64748B; font-weight: 600;">${escapeHTML(l.label || '')}</span>${escapeHTML(l.text)}</div>`;
+        return `<div style="font-size: ${isLarge ? '14px' : '12px'}; color: #475569; margin-top: 2px; line-height: 1.3;"><span style="color: #64748B; font-weight: 600;">${escapeHTML(l.label || '')}</span>${escapeHTML(l.text)}</div>`;
       }).join('');
     }
 
@@ -3908,9 +3910,9 @@
           const bg = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
           return `
             <tr style="background: ${bg};">
-              <td style="padding: 10px 12px; border: 1px solid #CBD5E1; font-weight: 700; vertical-align: top; width: 130px;">${item.dateStr}</td>
-              <td style="padding: 10px 12px; border: 1px solid #CBD5E1; vertical-align: top;">${formatPaymentDetailHTML(item, { emphasizeRemarks: true })}</td>
-              <td style="padding: 10px 12px; border: 1px solid #CBD5E1; text-align: right; font-weight: 800; color: #065F46; vertical-align: top; width: 160px; font-size: 14px;">${item.weightStr}</td>
+              <td style="padding: 12px 14px; border: 1px solid #CBD5E1; font-weight: 800; font-size: 15px; vertical-align: top; width: 135px;">${item.dateStr}</td>
+              <td style="padding: 12px 14px; border: 1px solid #CBD5E1; vertical-align: top;">${formatPaymentDetailHTML(item, { emphasizeRemarks: true, large: true })}</td>
+              <td style="padding: 12px 14px; border: 1px solid #CBD5E1; text-align: right; font-weight: 800; color: #065F46; vertical-align: top; width: 165px; font-size: 17px;">${item.weightStr}</td>
             </tr>
           `;
         }).join('');
@@ -3920,71 +3922,71 @@
             <!-- Top Header -->
             <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #059669; padding-bottom: 16px; margin-bottom: 16px;">
               <div>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                  <div style="width: 44px; height: 44px; border-radius: 12px; background: #059669; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 24px;">⚖️</div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <div style="width: 48px; height: 48px; border-radius: 12px; background: #059669; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 26px;">⚖️</div>
                   <div>
-                    <h1 style="font-size: 21px; font-weight: 800; color: #065F46; margin: 0; letter-spacing: -0.3px;">MATERIAL PURCHASE & WEIGHT REPORT (KG ONLY)</h1>
-                    <p style="font-size: 12px; color: #64748B; margin: 3px 0 0 0;">Chicken Waste & Scrap Weighing Statement • Verified Purchase Record</p>
+                    <h1 style="font-size: 24px; font-weight: 800; color: #065F46; margin: 0; letter-spacing: -0.3px;">MATERIAL PURCHASE & WEIGHT REPORT (KG ONLY)</h1>
+                    <p style="font-size: 14.5px; color: #64748B; margin: 4px 0 0 0;">Chicken Waste & Scrap Weighing Statement • Verified Purchase Record</p>
                   </div>
                 </div>
               </div>
               <div style="text-align: right;">
-                <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase;">Generated Date & Time</div>
-                <div style="font-size: 13px; font-weight: 700; color: #0F172A; margin-top: 2px;">${todayStr}</div>
+                <div style="font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase;">Generated Date & Time</div>
+                <div style="font-size: 15px; font-weight: 700; color: #0F172A; margin-top: 2px;">${todayStr}</div>
               </div>
             </div>
 
             <!-- Supplier Card & Filter Period -->
-            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
               <div>
-                <div style="font-size: 10px; font-weight: 700; color: #059669; text-transform: uppercase; letter-spacing: 0.5px;">Supplier Account</div>
-                <div style="font-size: 19px; font-weight: 800; color: #0F172A; margin-top: 2px;">${escapeHTML(supp.name)}</div>
-                <div style="font-size: 12px; color: #475569; margin-top: 4px;">
+                <div style="font-size: 12px; font-weight: 700; color: #059669; text-transform: uppercase; letter-spacing: 0.5px;">Supplier Account</div>
+                <div style="font-size: 22px; font-weight: 800; color: #0F172A; margin-top: 3px;">${escapeHTML(supp.name)}</div>
+                <div style="font-size: 14.5px; color: #475569; margin-top: 5px;">
                   <span>📞 ${escapeHTML(supp.phone || 'No phone')}</span>
                   ${supp.address ? `<span style="margin-left: 14px;">📍 ${escapeHTML(supp.address)}</span>` : ''}
                 </div>
               </div>
               <div style="text-align: right;">
-                <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase;">Statement Period</div>
-                <div style="font-size: 13px; font-weight: 800; color: #0F172A; margin-top: 2px;">${periodText}</div>
-                <div style="font-size: 11px; color: #059669; font-weight: 700; margin-top: 4px;">${wasteItems.length} Purchases / Slips</div>
+                <div style="font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase;">Statement Period</div>
+                <div style="font-size: 15px; font-weight: 800; color: #0F172A; margin-top: 3px;">${periodText}</div>
+                <div style="font-size: 13.5px; color: #059669; font-weight: 700; margin-top: 4px;">${wasteItems.length} Purchases / Slips</div>
               </div>
             </div>
 
             <!-- KPI Metric Boxes (Only Weight and Trips - No Rate/Amount) -->
             <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px;">
-              <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 14px; text-align: center;">
-                <div style="font-size: 11px; font-weight: 700; color: #166534; text-transform: uppercase;">Total Verified Weight</div>
-                <div style="font-size: 24px; font-weight: 900; color: #15803D; margin-top: 4px;">${totKg.toLocaleString()} KG</div>
+              <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 16px; text-align: center;">
+                <div style="font-size: 13px; font-weight: 700; color: #166534; text-transform: uppercase;">Total Verified Weight</div>
+                <div style="font-size: 28px; font-weight: 900; color: #15803D; margin-top: 4px;">${totKg.toLocaleString()} KG</div>
               </div>
-              <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 14px; text-align: center;">
-                <div style="font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase;">Total Slips / Trips</div>
-                <div style="font-size: 24px; font-weight: 800; color: #0F172A; margin-top: 4px;">${wasteItems.length}</div>
+              <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 16px; text-align: center;">
+                <div style="font-size: 13px; font-weight: 700; color: #64748B; text-transform: uppercase;">Total Slips / Trips</div>
+                <div style="font-size: 28px; font-weight: 800; color: #0F172A; margin-top: 4px;">${wasteItems.length}</div>
               </div>
             </div>
 
             <!-- Chronological Statement Table (Waste Only - Date, Details, Weight KG) -->
-            <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 16px;">
               <thead>
                 <tr style="background: #065F46; color: #FFFFFF;">
-                  <th style="padding: 10px 12px; text-align: left; border: 1px solid #065F46; font-weight: 700; width: 130px;">Date</th>
-                  <th style="padding: 10px 12px; text-align: left; border: 1px solid #065F46; font-weight: 700;">Slip # / Category / Vehicle Details</th>
-                  <th style="padding: 10px 12px; text-align: right; border: 1px solid #065F46; font-weight: 700; width: 160px;">Weight (KG)</th>
+                  <th style="padding: 12px 14px; text-align: left; border: 1px solid #065F46; font-weight: 700; font-size: 15px; width: 135px;">Date</th>
+                  <th style="padding: 12px 14px; text-align: left; border: 1px solid #065F46; font-weight: 700; font-size: 15px;">Slip # / Category / Vehicle Details</th>
+                  <th style="padding: 12px 14px; text-align: right; border: 1px solid #065F46; font-weight: 700; font-size: 15px; width: 165px;">Weight (KG)</th>
                 </tr>
               </thead>
               <tbody>
-                ${rowsHTML || `<tr><td colspan="3" style="padding: 24px; text-align: center; color: #64748B;">No waste purchase entries in this period.</td></tr>`}
+                ${rowsHTML || `<tr><td colspan="3" style="padding: 24px; text-align: center; color: #64748B; font-size: 15px;">No waste purchase entries in this period.</td></tr>`}
               </tbody>
               <tfoot>
-                <tr style="background: #0F172A; color: #FFFFFF; font-weight: 800; font-size: 13px;">
-                  <td colspan="2" style="padding: 12px; border: 1px solid #0F172A;">NET TOTAL WEIGHT</td>
-                  <td style="padding: 12px; text-align: right; border: 1px solid #0F172A; color: #86EFAC; font-size: 15px;">${totKg.toLocaleString()} KG</td>
+                <tr style="background: #0F172A; color: #FFFFFF; font-weight: 800; font-size: 16px;">
+                  <td colspan="2" style="padding: 14px; border: 1px solid #0F172A;">NET TOTAL WEIGHT</td>
+                  <td style="padding: 14px; text-align: right; border: 1px solid #0F172A; color: #86EFAC; font-size: 18px;">${totKg.toLocaleString()} KG</td>
                 </tr>
               </tfoot>
             </table>
 
             <!-- Statement Footer -->
-            <div style="border-top: 1px dashed #CBD5E1; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #64748B;">
+            <div style="border-top: 1px dashed #CBD5E1; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: #64748B;">
               <div>
                 <span>Official Waste Weighing & Purchase Report • Waste Management System</span>
               </div>
@@ -4007,14 +4009,14 @@
       if (reportData.hasOpeningBal) {
         const obColor = reportData.openingBal < 0 ? '#DC2626' : reportData.openingBal > 0 ? '#16A34A' : '#475569';
         rowsHTML += `
-          <tr style="background: #F1F5F9; font-weight: 700;">
-            <td style="padding: 10px 12px; border: 1px solid #CBD5E1;">B/F</td>
-            <td style="padding: 10px 12px; border: 1px solid #CBD5E1;">Opening Balance (Brought Forward)</td>
-            <td style="padding: 10px 12px; border: 1px solid #CBD5E1; text-align: right;">-</td>
-            ${showRate ? '<td style="padding: 10px 12px; border: 1px solid #CBD5E1; text-align: right;">-</td>' : ''}
-            <td style="padding: 10px 12px; border: 1px solid #CBD5E1; text-align: right;">-</td>
-            <td style="padding: 10px 12px; border: 1px solid #CBD5E1; text-align: right;">-</td>
-            ${showTotal ? `<td style="padding: 10px 12px; border: 1px solid #CBD5E1; text-align: right; color: ${obColor}; font-weight: 800;">Rs. ${reportData.openingBal.toLocaleString()}</td>` : ''}
+          <tr style="background: #F1F5F9; font-weight: 700; font-size: 14.5px;">
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1;">B/F</td>
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1;">Opening Balance (Brought Forward)</td>
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right;">-</td>
+            ${showRate ? '<td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right;">-</td>' : ''}
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right;">-</td>
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right;">-</td>
+            ${showTotal ? `<td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right; color: ${obColor}; font-weight: 800;">Rs. ${reportData.openingBal.toLocaleString()}</td>` : ''}
           </tr>
         `;
       }
@@ -4023,14 +4025,14 @@
         const bg = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
         const rowBalColor = item.balance < 0 ? '#DC2626' : item.balance > 0 ? '#16A34A' : '#475569';
         rowsHTML += `
-          <tr style="background: ${bg};">
-            <td style="padding: 9px 12px; border: 1px solid #CBD5E1; font-weight: 700; vertical-align: top;">${item.dateStr}</td>
-            <td style="padding: 9px 12px; border: 1px solid #CBD5E1; vertical-align: top;">${formatPaymentDetailHTML(item, { emphasizeRemarks: true })}</td>
-            <td style="padding: 9px 12px; border: 1px solid #CBD5E1; text-align: right; vertical-align: top;">${item.weightStr}</td>
-            ${showRate ? `<td style="padding: 9px 12px; border: 1px solid #CBD5E1; text-align: right; vertical-align: top;">${item.rateStr}</td>` : ''}
-            <td style="padding: 9px 12px; border: 1px solid #CBD5E1; text-align: right; color: #2563EB; font-weight: 700; vertical-align: top;">${item.amountStr}</td>
-            <td style="padding: 9px 12px; border: 1px solid #CBD5E1; text-align: right; color: #16A34A; font-weight: 700; vertical-align: top;">${item.paymentStr}</td>
-            ${showTotal ? `<td style="padding: 9px 12px; border: 1px solid #CBD5E1; text-align: right; color: ${rowBalColor}; font-weight: 800; vertical-align: top;">${item.balance.toLocaleString()}</td>` : ''}
+          <tr style="background: ${bg}; font-size: 14.5px;">
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1; font-weight: 800; vertical-align: top;">${item.dateStr}</td>
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1; vertical-align: top;">${formatPaymentDetailHTML(item, { emphasizeRemarks: true, large: true })}</td>
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right; font-weight: 700; vertical-align: top;">${item.weightStr}</td>
+            ${showRate ? `<td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right; font-weight: 700; vertical-align: top;">${item.rateStr}</td>` : ''}
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right; color: #2563EB; font-weight: 800; vertical-align: top;">${item.amountStr}</td>
+            <td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right; color: #16A34A; font-weight: 800; vertical-align: top;">${item.paymentStr}</td>
+            ${showTotal ? `<td style="padding: 11px 12px; border: 1px solid #CBD5E1; text-align: right; color: ${rowBalColor}; font-weight: 800; vertical-align: top;">${item.balance.toLocaleString()}</td>` : ''}
           </tr>
         `;
       });
@@ -4040,88 +4042,88 @@
           <!-- Top Header -->
           <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #15803D; padding-bottom: 16px; margin-bottom: 16px;">
             <div>
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <div style="width: 40px; height: 40px; border-radius: 10px; background: #15803D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px;">♻️</div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 46px; height: 46px; border-radius: 10px; background: #15803D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 24px;">♻️</div>
                 <div>
-                  <h1 style="font-size: 21px; font-weight: 800; color: #166534; margin: 0; letter-spacing: -0.3px;">WASTE MANAGEMENT & SUPPLIER LEDGER</h1>
-                  <p style="font-size: 12px; color: #64748B; margin: 3px 0 0 0;">Official Khata Statement • Scrap & Poultry Waste</p>
+                  <h1 style="font-size: 24px; font-weight: 800; color: #166534; margin: 0; letter-spacing: -0.3px;">WASTE MANAGEMENT & SUPPLIER LEDGER</h1>
+                  <p style="font-size: 14.5px; color: #64748B; margin: 4px 0 0 0;">Official Khata Statement • Scrap & Poultry Waste</p>
                 </div>
               </div>
             </div>
             <div style="text-align: right;">
-              <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase;">Generated Date</div>
-              <div style="font-size: 13px; font-weight: 700; color: #0F172A; margin-top: 2px;">${todayStr}</div>
+              <div style="font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase;">Generated Date</div>
+              <div style="font-size: 15px; font-weight: 700; color: #0F172A; margin-top: 2px;">${todayStr}</div>
             </div>
           </div>
 
           <!-- Supplier Card & Filter Period -->
-          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
             <div>
-              <div style="font-size: 10px; font-weight: 700; color: #15803D; text-transform: uppercase; letter-spacing: 0.5px;">Supplier / Khata Account</div>
-              <div style="font-size: 19px; font-weight: 800; color: #0F172A; margin-top: 2px;">${escapeHTML(supp.name)}</div>
-              <div style="font-size: 12px; color: #475569; margin-top: 4px;">
+              <div style="font-size: 12px; font-weight: 700; color: #15803D; text-transform: uppercase; letter-spacing: 0.5px;">Supplier / Khata Account</div>
+              <div style="font-size: 22px; font-weight: 800; color: #0F172A; margin-top: 3px;">${escapeHTML(supp.name)}</div>
+              <div style="font-size: 14.5px; color: #475569; margin-top: 5px;">
                 <span>📞 ${escapeHTML(supp.phone || 'No phone')}</span>
                 ${supp.address ? `<span style="margin-left: 14px;">📍 ${escapeHTML(supp.address)}</span>` : ''}
               </div>
             </div>
             <div style="text-align: right;">
-              <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase;">Reporting Filter</div>
-              <div style="font-size: 13px; font-weight: 800; color: #0F172A; margin-top: 2px;">${periodText}</div>
-              <div style="font-size: 11px; color: #64748B; margin-top: 4px;">${reportData.items.length} Transactions Listed</div>
+              <div style="font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase;">Reporting Filter</div>
+              <div style="font-size: 15px; font-weight: 800; color: #0F172A; margin-top: 3px;">${periodText}</div>
+              <div style="font-size: 13.5px; color: #64748B; margin-top: 4px; font-weight: 600;">${reportData.items.length} Transactions Listed</div>
             </div>
           </div>
 
           <!-- KPI Metric Pill Boxes -->
           <div style="display: grid; grid-template-columns: repeat(${showTotal ? 4 : 3}, 1fr); gap: 10px; margin-bottom: 18px;">
-            <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px; text-align: center;">
-              <div style="font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase;">Total Weight</div>
-              <div style="font-size: 15px; font-weight: 800; color: #0F172A; margin-top: 4px;">${reportData.totWeight.toLocaleString()} KG</div>
+            <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 12px; text-align: center;">
+              <div style="font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase;">Total Weight</div>
+              <div style="font-size: 18px; font-weight: 800; color: #0F172A; margin-top: 4px;">${reportData.totWeight.toLocaleString()} KG</div>
             </div>
-            <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 10px; text-align: center;">
-              <div style="font-size: 10px; font-weight: 700; color: #1D4ED8; text-transform: uppercase;">Total Purchases</div>
-              <div style="font-size: 15px; font-weight: 800; color: #1D4ED8; margin-top: 4px;">Rs. ${reportData.totAmount.toLocaleString()}</div>
+            <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 12px; text-align: center;">
+              <div style="font-size: 12px; font-weight: 700; color: #1D4ED8; text-transform: uppercase;">Total Purchases</div>
+              <div style="font-size: 18px; font-weight: 800; color: #1D4ED8; margin-top: 4px;">Rs. ${reportData.totAmount.toLocaleString()}</div>
             </div>
-            <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 10px; text-align: center;">
-              <div style="font-size: 10px; font-weight: 700; color: #15803D; text-transform: uppercase;">Total Paid</div>
-              <div style="font-size: 15px; font-weight: 800; color: #15803D; margin-top: 4px;">Rs. ${reportData.totPayment.toLocaleString()}</div>
+            <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 12px; text-align: center;">
+              <div style="font-size: 12px; font-weight: 700; color: #15803D; text-transform: uppercase;">Total Paid</div>
+              <div style="font-size: 18px; font-weight: 800; color: #15803D; margin-top: 4px;">Rs. ${reportData.totPayment.toLocaleString()}</div>
             </div>
             ${showTotal ? `
-            <div style="background: ${reportData.closingBal < 0 ? '#FEF2F2' : '#F0FDF4'}; border: 1px solid ${reportData.closingBal < 0 ? '#FECACA' : '#BBF7D0'}; border-radius: 10px; padding: 10px; text-align: center;">
-              <div style="font-size: 10px; font-weight: 700; color: ${balColor}; text-transform: uppercase;">Closing Balance</div>
-              <div style="font-size: 15px; font-weight: 800; color: ${balColor}; margin-top: 4px;">${balStatus}</div>
+            <div style="background: ${reportData.closingBal < 0 ? '#FEF2F2' : '#F0FDF4'}; border: 1px solid ${reportData.closingBal < 0 ? '#FECACA' : '#BBF7D0'}; border-radius: 10px; padding: 12px; text-align: center;">
+              <div style="font-size: 12px; font-weight: 700; color: ${balColor}; text-transform: uppercase;">Closing Balance</div>
+              <div style="font-size: 17px; font-weight: 800; color: ${balColor}; margin-top: 4px;">${balStatus}</div>
             </div>` : ''}
           </div>
 
           <!-- Chronological Statement Table (100% Full Height) -->
-          <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14.5px; margin-bottom: 16px;">
             <thead>
               <tr style="background: #0F172A; color: #FFFFFF;">
-                <th style="padding: 10px 12px; text-align: left; border: 1px solid #0F172A; font-weight: 700;">Date</th>
-                <th style="padding: 10px 12px; text-align: left; border: 1px solid #0F172A; font-weight: 700;">Payment Detail / Particulars</th>
-                <th style="padding: 10px 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700;">Weight Kg</th>
-                ${showRate ? '<th style="padding: 10px 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700;">Rate</th>' : ''}
-                <th style="padding: 10px 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700;">Amount (Rs.)</th>
-                <th style="padding: 10px 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700;">Payment (Rs.)</th>
-                ${showTotal ? '<th style="padding: 10px 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700;">Total (Rs.)</th>' : ''}
+                <th style="padding: 12px; text-align: left; border: 1px solid #0F172A; font-weight: 700; font-size: 14.5px;">Date</th>
+                <th style="padding: 12px; text-align: left; border: 1px solid #0F172A; font-weight: 700; font-size: 14.5px;">Payment Detail / Particulars</th>
+                <th style="padding: 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700; font-size: 14.5px;">Weight Kg</th>
+                ${showRate ? '<th style="padding: 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700; font-size: 14.5px;">Rate</th>' : ''}
+                <th style="padding: 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700; font-size: 14.5px;">Amount (Rs.)</th>
+                <th style="padding: 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700; font-size: 14.5px;">Payment (Rs.)</th>
+                ${showTotal ? '<th style="padding: 12px; text-align: right; border: 1px solid #0F172A; font-weight: 700; font-size: 14.5px;">Total (Rs.)</th>' : ''}
               </tr>
             </thead>
             <tbody>
-              ${rowsHTML || `<tr><td colspan="${colCount}" style="padding: 24px; text-align: center; color: #64748B;">No transactions in this period.</td></tr>`}
+              ${rowsHTML || `<tr><td colspan="${colCount}" style="padding: 24px; text-align: center; color: #64748B; font-size: 15px;">No transactions in this period.</td></tr>`}
             </tbody>
             <tfoot>
-              <tr style="background: #1E293B; color: #FFFFFF; font-weight: 800; font-size: 12px;">
-                <td colspan="2" style="padding: 12px; border: 1px solid #1E293B;">NET PERIOD TOTALS</td>
-                <td style="padding: 12px; text-align: right; border: 1px solid #1E293B;">${reportData.totWeight.toLocaleString()} KG</td>
-                ${showRate ? '<td style="padding: 12px; text-align: right; border: 1px solid #1E293B;">-</td>' : ''}
-                <td style="padding: 12px; text-align: right; border: 1px solid #1E293B; color: #93C5FD;">Rs. ${reportData.totAmount.toLocaleString()}</td>
-                <td style="padding: 12px; text-align: right; border: 1px solid #1E293B; color: #86EFAC;">Rs. ${reportData.totPayment.toLocaleString()}</td>
-                ${showTotal ? `<td style="padding: 12px; text-align: right; border: 1px solid #1E293B; color: ${reportData.closingBal < 0 ? '#FCA5A5' : '#86EFAC'};">Rs. ${reportData.closingBal.toLocaleString()}</td>` : ''}
+              <tr style="background: #1E293B; color: #FFFFFF; font-weight: 800; font-size: 15px;">
+                <td colspan="2" style="padding: 13px 12px; border: 1px solid #1E293B;">NET PERIOD TOTALS</td>
+                <td style="padding: 13px 12px; text-align: right; border: 1px solid #1E293B;">${reportData.totWeight.toLocaleString()} KG</td>
+                ${showRate ? '<td style="padding: 13px 12px; text-align: right; border: 1px solid #1E293B;">-</td>' : ''}
+                <td style="padding: 13px 12px; text-align: right; border: 1px solid #1E293B; color: #93C5FD;">Rs. ${reportData.totAmount.toLocaleString()}</td>
+                <td style="padding: 13px 12px; text-align: right; border: 1px solid #1E293B; color: #86EFAC;">Rs. ${reportData.totPayment.toLocaleString()}</td>
+                ${showTotal ? `<td style="padding: 13px 12px; text-align: right; border: 1px solid #1E293B; color: ${reportData.closingBal < 0 ? '#FCA5A5' : '#86EFAC'};">Rs. ${reportData.closingBal.toLocaleString()}</td>` : ''}
               </tr>
             </tfoot>
           </table>
 
           <!-- Statement Footer -->
-          <div style="border-top: 1px dashed #CBD5E1; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #64748B;">
+          <div style="border-top: 1px dashed #CBD5E1; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: #64748B;">
             <div>
               <span>Official Khata Statement • Waste Management System</span>
             </div>
@@ -4390,27 +4392,27 @@
       doc.setTextColor(21, 128, 61);
       doc.text(onlyWaste ? 'WASTE SUPPLIER (KG ONLY)' : 'SUPPLIER / KHATA ACCOUNT', marginX + 4, 15.5);
 
-      doc.setFontSize(14);
+      doc.setFontSize(15);
       doc.setTextColor(15, 23, 42);
       doc.text(suppNameSafe, marginX + 4, 22);
 
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
+      doc.setFontSize(9.5);
       doc.setTextColor(71, 85, 105);
       const contactLine = `Tel: ${phoneSafe}${addrSafe ? '  |  ' + addrSafe : ''}`;
       doc.text(contactLine, marginX + 4, 28);
 
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(7.5);
+      doc.setFontSize(8);
       doc.setTextColor(100, 116, 139);
       doc.text('STATEMENT PERIOD', pageWidth - marginX - 4, 15.5, { align: 'right' });
 
-      doc.setFontSize(9.5);
+      doc.setFontSize(10);
       doc.setTextColor(15, 23, 42);
       doc.text(pdfSafeText(periodText), pageWidth - marginX - 4, 21.5, { align: 'right' });
 
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
+      doc.setFontSize(9.5);
       doc.setTextColor(onlyWaste ? 21 : 100, onlyWaste ? 128 : 116, onlyWaste ? 61 : 139);
       const countLine = onlyWaste
         ? `Total: ${totWasteKg.toLocaleString()} KG (${wasteItems.length} Slips)`
@@ -4503,15 +4505,15 @@
           margin: { left: marginX, right: marginX, top: 12, bottom: 16 },
           styles: {
             font: 'helvetica',
-            fontSize: 9.5,
-            cellPadding: 2.5,
+            fontSize: 10.5,
+            cellPadding: 2.8,
             lineColor: [203, 213, 225],
             lineWidth: 0.2,
             textColor: [15, 23, 42],
             valign: 'top'
           },
-          headStyles: { fillColor: [6, 95, 70], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 9.5 },
-          footStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 10 },
+          headStyles: { fillColor: [6, 95, 70], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 10.5 },
+          footStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 11 },
           alternateRowStyles: { fillColor: [248, 250, 252] },
           columnStyles: {
             0: { cellWidth: 24, fontStyle: 'bold' },
@@ -4603,15 +4605,15 @@
           margin: { left: marginX, right: marginX, top: 12, bottom: 16 },
           styles: {
             font: 'helvetica',
-            fontSize: 9.5,
-            cellPadding: 2.5,
+            fontSize: 10.5,
+            cellPadding: 2.8,
             lineColor: [203, 213, 225],
             lineWidth: 0.2,
             textColor: [15, 23, 42],
             valign: 'top'
           },
-          headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 9 },
-          footStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 9.5 },
+          headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 10 },
+          footStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 10.5 },
           alternateRowStyles: { fillColor: [248, 250, 252] },
           columnStyles: colStyles,
           didParseCell: function(data) {
